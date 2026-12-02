@@ -4,7 +4,7 @@
 
 希望把实践中有效的方法整理成可复用的工作流：遇到相似问题时，可以直接调用，并在使用中持续改进。
 
-目前包含 **11 个 Skill（9 个原创、1 个第三方、1 个改编）**，主要面向 **Codex** 使用，后续会继续加入精选第三方作品。
+目前收录 **14 项（9 个原创、4 个第三方、1 个改编）**，包括 12 个独立 Skill 和 2 套 Skill 集合，主要面向 **Codex** 使用。
 
 ## Skills 导航
 
@@ -17,12 +17,15 @@
 | 🤝 Agent 协作 | [项目下一步三件事](skills/project-next-three/) | 2026-09-19 |
 | 🧰 Skill 管理 | [发布 Skill](skills/publish-skill/) | 2026-09-06 |
 | 🔍 项目研究 | [GitHub 项目速读](skills/github-project-brief/) | 2026-08-17 |
+| 🔧 工程实践 | [Matt Pocock Skills](skills/matt-pocock-skills/) | 2026-12-02 |
+| 🔧 工程实践 | [Superpowers](skills/superpowers/) | 2026-12-02 |
+| 🎨 前端设计 | [Impeccable](skills/impeccable/) | 2026-12-02 |
 | 📊 图解与可视化 | [Archify](skills/archify/) | 2026-09-06 |
 | 📝 工作记录 | [写日报](skills/write-daily-report/) | 2026-08-17 |
 | 💼 求职面试 | [面经整理](skills/interview-experience-organizer/) | 2026-08-17 |
 | 🎲 游戏辅助 | [璀璨宝石助手](skills/splendor-web-player/) | 2026-08-17 |
 
-收录日期以各 Skill 首次加入本仓库的 Git 提交日期为准。
+收录日期以各 Skill 或套件首次加入本仓库的 Git 提交日期为准。
 
 ## 🤝 Agent 协作
 
@@ -114,6 +117,41 @@ PR 创建遇到工具限制时，先核验是否已创建，再按条件尝试�
 
 > 使用 $github-project-brief，分析 https://github.com/owner/repo，重点判断它是否适合接入我的工作流。
 
+## 🔧 工程实践
+
+### [Matt Pocock Skills](skills/matt-pocock-skills/)
+
+**第三方套件** · 收录于 2026-12-02 · 用于需求澄清、代码库设计、调试、测试驱动开发与代码评审。
+
+按上游发布清单收录 27 个 Skill，分为[工程实践](skills/matt-pocock-skills/skills/engineering/)和[生产力](skills/matt-pocock-skills/skills/productivity/)两个目录。使用工程类 Skill 前，可在目标项目中运行 `$setup-matt-pocock-skills`，配置 Issue 跟踪、分流标签和文档位置。
+
+Codex CLI 也可通过上游市场安装整套插件：
+
+```bash
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
+
+来源：[mattpocock/skills v1.3.2](https://github.com/mattpocock/skills/releases/tag/v1.3.2)，对应提交 [d1478fc](https://github.com/mattpocock/skills/commit/d1478fcb140db0b93c0c8df17bcfd311844749d0)。
+
+### [Superpowers](skills/superpowers/)
+
+**第三方套件** · 收录于 2026-12-02 · 将需求澄清、实现规划、测试驱动开发、系统化调试和交付验收串成开发流程。
+
+本仓库收录上游的 [15 个 Skill](skills/superpowers/skills/)及配套脚本。手动安装时，把相互依赖的 Skill 目录复制到同一安装位置。需要完整的 Codex 插件体验时，从 Codex 插件市场搜索并安装 `Superpowers`。[官方安装说明](https://github.com/obra/superpowers/tree/v7.0.2#codex-app)
+
+来源：[obra/superpowers v7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2)，对应提交 [22f0b46](https://github.com/obra/superpowers/commit/22f0b463e7a5e579904dd6211a520321035526f7)。
+
+## 🎨 前端设计
+
+### [Impeccable](skills/impeccable/) · `impeccable`
+
+**第三方** · 收录于 2026-12-02 · 用于前端界面设计、布局与排版优化、设计评审和可访问性审查。
+
+收录上游 Codex 版 Skill，包括参考资料、脚本和引擎校验清单。复制目录后，可在 Codex 运行 `$impeccable init`。本地缺少引擎时，启动脚本会下载并校验对应平台的二进制文件。若需要安装设计钩子，可在目标项目运行 `npx impeccable install`，再到 Codex 的 `/hooks` 批准。[官方安装说明](https://github.com/pbakaus/impeccable/tree/skill-v4.13.0#installation)
+
+来源：[pbakaus/impeccable Skill 4.13.0](https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.0)，对应提交 [ffa209d](https://github.com/pbakaus/impeccable/commit/ffa209d130a8f7dd46f63b461d26c7d3f0a32911)。
+
 ## 📊 图解与可视化
 
 ### [Archify](skills/archify/) · `archify`
@@ -174,7 +212,7 @@ PR 创建遇到工具限制时，先核验是否已创建，再按条件尝试�
 
 ## 安装与使用
 
-选择需要的 Skill，将其**整个目录**复制到安装位置，保留附带的脚本、模板和参考文件。
+选择需要的 Skill，将包含 `SKILL.md` 的**整个目录**复制到安装位置，保留附带的脚本、模板和参考文件。手动安装套件时，复制套件内各个所需的 Skill 目录。
 
 | 使用范围 | 安装位置 |
 | --- | --- |
@@ -206,17 +244,22 @@ skills/
 ├── project-next-three/             # 项目下一步三件事
 ├── publish-skill/                  # 发布 Skill 到本仓库
 ├── github-project-brief/           # GitHub 项目速读
+├── matt-pocock-skills/              # 工程实践与生产力套件
+├── superpowers/                     # 软件开发工作流套件
+├── impeccable/                     # 前端设计与评审
 ├── archify/                        # 可交互图解
 ├── write-daily-report/             # 写日报
 ├── interview-experience-organizer/ # 面经整理
 └── splendor-web-player/            # 璀璨宝石助手
 ```
 
-每个目录以 `SKILL.md` 为入口，按需包含 `references/`、`scripts/`、`assets/` 等配套内容。
+独立 Skill 以目录内的 `SKILL.md` 为入口，按需附带参考资料、脚本和其他资源。套件保留上游的子目录结构，各 Skill 有自己的 `SKILL.md`。
 
 ## 来源与致谢
 
-当前仓库包含 9 个原创 Skill，以及第三方 Skill **Archify**（[tt-a1i/archify](https://github.com/tt-a1i/archify)）和改编 Skill **Kimi**（基于 [oil-oil/kimi](https://github.com/oil-oil/kimi)，增加 Windows 与 CLI 兼容适配）。
+Matt Pocock Skills 和 Superpowers 分别保留上游的 [MIT LICENSE（Matt Pocock）](skills/matt-pocock-skills/LICENSE)和 [MIT LICENSE（Jesse Vincent）](skills/superpowers/LICENSE)。
+
+Impeccable 由 Paul Bakaus 创建，遵循包内 [Apache-2.0 LICENSE](skills/impeccable/LICENSE)，第三方素材与衍生内容见[上游保留的声明](skills/impeccable/NOTICE.md)。
 
 Archify 代码遵循包内 [MIT LICENSE](skills/archify/LICENSE)，保留 tt-a1i 与 Cocoon AI 的版权信息；品牌图标另见 [第三方素材声明](skills/archify/THIRD_PARTY_NOTICES.md)。
 
